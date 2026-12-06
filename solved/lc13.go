@@ -19,25 +19,26 @@ func romanToInt(s string) int {
 	ptr := 0
 	for ptr < len(s) {
 		c := s[ptr]
-		if c == 'I' {
+		switch c {
+		case 'I':
 			if ptr+1 < len(s) && (s[ptr+1] == 'V' || s[ptr+1] == 'X') {
 				res -= 1
 			} else {
 				res += 1
 			}
-		} else if c == 'X' {
+		case 'X':
 			if ptr+1 < len(s) && (s[ptr+1] == 'L' || s[ptr+1] == 'C') {
 				res -= 10
 			} else {
 				res += 10
 			}
-		} else if c == 'C' {
+		case 'C':
 			if ptr+1 < len(s) && (s[ptr+1] == 'D' || s[ptr+1] == 'M') {
 				res -= 100
 			} else {
 				res += 100
 			}
-		} else {
+		default:
 			res += store[c]
 		}
 		ptr += 1
